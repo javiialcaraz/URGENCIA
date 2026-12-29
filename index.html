@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Emergencia</title>
-  <!-- Permite que se abra a pantalla completa en el móvil como una app -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0d0d0d">
@@ -48,6 +47,7 @@
       justify-content: center;
       flex: 1;
       width: 100%;
+      gap: 1.25rem;
     }
 
     .boton-emergencia {
@@ -74,6 +74,23 @@
     .boton-emergencia:active {
       transform: scale(0.93);
       box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    }
+
+    .boton-aviso {
+      background: #4a0000;
+      color: #ffffff;
+      border: 1px solid #ff4d4d;
+      border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .boton-aviso:active {
+      background: #700000;
     }
 
     @keyframes pulso {
@@ -140,6 +157,9 @@
     <a id="botonLlamar" class="boton-emergencia" href="tel:611676674">
       Emergencia
     </a>
+    <a id="botonAviso" class="boton-aviso" href="sms:611676674?body=EMERGENCIA%3A%20Necesito%20ayuda%20urgente.">
+      Enviar aviso por SMS
+    </a>
   </div>
 
   <div class="panel-contactos">
@@ -160,16 +180,21 @@
       { nombre: "EMERGENCIAS", numero: "112" }
     ];
 
+    const TEXTO_AVISO = "EMERGENCIA: Necesito ayuda urgente.";
     let indiceActual = 0;
 
     const botonLlamar = document.getElementById("botonLlamar");
+    const botonAviso = document.getElementById("botonAviso");
     const etiquetaContacto = document.getElementById("etiquetaContacto");
     const numeroActual = document.getElementById("numeroActual");
     const btnCambiar = document.getElementById("btnCambiar");
 
     function actualizarInterfaz() {
       const contacto = CONTACTOS_EMERGENCIA[indiceActual];
+      const mensajeCodificado = encodeURIComponent(TEXTO_AVISO);
+
       botonLlamar.href = `tel:${contacto.numero}`;
+      botonAviso.href = `sms:${contacto.numero}?body=${mensajeCodificado}`;
       etiquetaContacto.textContent = `Contacto ${indiceActual + 1} de ${CONTACTOS_EMERGENCIA.length}:`;
       numeroActual.textContent = `${contacto.nombre} (${contacto.numero})`;
     }
